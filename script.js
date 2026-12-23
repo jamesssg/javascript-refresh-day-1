@@ -59,12 +59,26 @@ const applyButton = document.querySelector("#applyButton");
 
 applyButton.addEventListener("click", function () {
   applications++;
-  countText.textContent = `Applications: ${applications}`;
+  //countText.textContent = `Applications: ${applications}`;
+  renderCompanies();
 });
 
 const companyInput = document.querySelector("#companyInput");
 const addCompanyButton = document.querySelector("#addCompanyButton");
 const companyList = document.querySelector("#companyList");
+const companies = [];
+
+function renderCompanies() {
+  companyList.innerHTML = "";
+
+  for (const company of companies) {
+    const item = document.createElement("li");
+    item.textContent = company;
+    companyList.appendChild(item);
+  }
+
+  countText.textContent = `Applications: ${applications + companies.length}`;
+}
 
 addCompanyButton.addEventListener("click", function () {
   const company = companyInput.value.trim();
@@ -74,12 +88,9 @@ addCompanyButton.addEventListener("click", function () {
     return;
   }
 
-  const item = document.createElement("li");
-  item.textContent = company;
-  companyList.appendChild(item);
-
-  applications++;
-  countText.textContent = `Applications: ${applications}`;
+  companies.push(company);
+  renderCompanies();
+ 
   message.textContent = `Application recorded for ${company}.`;
   companyInput.value = "";
 });
