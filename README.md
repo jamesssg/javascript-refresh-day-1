@@ -1,8 +1,6 @@
 # JavaScript Refresh — Company Application Tracker
 
-One or two sentences: what does this page do? (Hint: it records job
-applications — a counter button, plus typing a company name to add it
-to a list, with a message if the box is empty.)
+This is a small web page I built to practise JavaScript. It lets me record job applications with a counter button, and type a company name to add it to a list.
 
 ## What I practised
 
