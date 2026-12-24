@@ -66,7 +66,14 @@ applyButton.addEventListener("click", function () {
 const companyInput = document.querySelector("#companyInput");
 const addCompanyButton = document.querySelector("#addCompanyButton");
 const companyList = document.querySelector("#companyList");
-const companies = [];
+
+let companies = [];
+
+const savedCompanies = localStorage.getItem("companies");
+
+if (savedCompanies !== null) {
+  companies = JSON.parse(savedCompanies);
+}
 
 function renderCompanies() {
   companyList.innerHTML = "";
@@ -89,8 +96,11 @@ addCompanyButton.addEventListener("click", function () {
   }
 
   companies.push(company);
+  localStorage.setItem("companies", JSON.stringify(companies));
   renderCompanies();
  
   message.textContent = `Application recorded for ${company}.`;
   companyInput.value = "";
 });
+
+renderCompanies();
