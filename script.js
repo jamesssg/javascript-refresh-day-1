@@ -78,9 +78,21 @@ if (savedCompanies !== null) {
 function renderCompanies() {
   companyList.innerHTML = "";
 
-  for (const company of companies) {
+  for (const [index, company] of companies.entries()) {
     const item = document.createElement("li");
     item.textContent = company;
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
+
+    deleteButton.addEventListener("click", function () {
+      companies.splice(index, 1);
+      localStorage.setItem("companies", JSON.stringify(companies));
+      renderCompanies();
+      message.textContent = `Removed ${company}.`;
+    });
+
+    item.appendChild(deleteButton);
+
     companyList.appendChild(item);
   }
 
