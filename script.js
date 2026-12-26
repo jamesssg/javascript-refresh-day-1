@@ -72,7 +72,12 @@ let companies = [];
 const savedCompanies = localStorage.getItem("companies");
 
 if (savedCompanies !== null) {
-  companies = JSON.parse(savedCompanies);
+  companies = JSON.parse(savedCompanies).map(function (item) {
+    if (typeof item === "string") {
+      return { name: item, status: "Applied" };
+    }
+    return item;
+  });
 }
 
 function renderCompanies() {
@@ -80,7 +85,7 @@ function renderCompanies() {
 
   for (const [index, company] of companies.entries()) {
     const item = document.createElement("li");
-    item.textContent = company;
+    item.textContent = `${company.name} — ${company.status} `;
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "Delete";
 
@@ -88,7 +93,7 @@ function renderCompanies() {
       companies.splice(index, 1);
       localStorage.setItem("companies", JSON.stringify(companies));
       renderCompanies();
-      message.textContent = `Removed ${company}.`;
+      message.textContent = `Removed ${company.name}.`;
     });
 
     item.appendChild(deleteButton);
@@ -107,7 +112,7 @@ addCompanyButton.addEventListener("click", function () {
     return;
   }
 
-  companies.push(company);
+  companies.push({ name: company, status: "Applied" });
   localStorage.setItem("companies", JSON.stringify(companies));
   renderCompanies();
  
