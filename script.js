@@ -85,20 +85,40 @@ function renderCompanies() {
 
   for (const [index, company] of companies.entries()) {
     const item = document.createElement("li");
-    item.textContent = `${company.name} — ${company.status} `;
-    const deleteButton = document.createElement("button");
-    deleteButton.textContent = "Delete";
+    item.textContent = `${company.name}`;
+    const statusSelect = document.createElement("select");
 
-    deleteButton.addEventListener("click", function () {
-      companies.splice(index, 1);
-      localStorage.setItem("companies", JSON.stringify(companies));
-      renderCompanies();
-      message.textContent = `Removed ${company.name}.`;
-    });
+  for (const status of ["Applied", "Interview", "Offer", "Rejected"]) {
+    const option = document.createElement("option");
+    option.value = status;
+    option.textContent = status;
+    statusSelect.appendChild(option);
+  }
 
-    item.appendChild(deleteButton);
+  statusSelect.value = company.status;
+  statusSelect.addEventListener("change", function () {
+    company.status = statusSelect.value;
+    localStorage.setItem("companies", JSON.stringify(companies));
+    renderCompanies();
+    message.textContent = `${company.name} is now ${company.status}.`;
+  });
 
-    companyList.appendChild(item);
+item.appendChild(statusSelect);
+
+  const deleteButton = document.createElement("button");
+  deleteButton.textContent = "Delete";
+
+  deleteButton.addEventListener("click", function () {
+    companies.splice(index, 1);
+    localStorage.setItem("companies", JSON.stringify(companies));
+    renderCompanies();
+    message.textContent = `Removed ${company.name}.`;
+  });
+
+  item.appendChild(deleteButton);
+
+  companyList.appendChild(item);
+
   }
 
   countText.textContent = `Applications: ${applications + companies.length}`;
