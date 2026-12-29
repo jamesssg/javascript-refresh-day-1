@@ -55,6 +55,7 @@ message.textContent = "Day 1: variables, functions, arrays, objects, and now the
 let applications = 0;
 
 const countText = document.querySelector("#count");
+const summaryText = document.querySelector("#summary");
 const applyButton = document.querySelector("#applyButton");
 
 applyButton.addEventListener("click", function () {
@@ -103,7 +104,7 @@ function renderCompanies() {
     message.textContent = `${company.name} is now ${company.status}.`;
   });
 
-item.appendChild(statusSelect);
+  item.appendChild(statusSelect);
 
   const deleteButton = document.createElement("button");
   deleteButton.textContent = "Delete";
@@ -122,6 +123,7 @@ item.appendChild(statusSelect);
   }
 
   countText.textContent = `Applications: ${applications + companies.length}`;
+  summaryText.textContent = `Applied: ${countByStatus("Applied")} · Interview: ${countByStatus("Interview")} · Offer: ${countByStatus("Offer")} · Rejected: ${countByStatus("Rejected")}`;
 }
 
 addCompanyButton.addEventListener("click", function () {
@@ -132,12 +134,18 @@ addCompanyButton.addEventListener("click", function () {
     return;
   }
 
-  companies.push({ name: company, status: "Applied" });
+  companies.push({ name: company, status: "Applied" });// initial status is "Applied"
   localStorage.setItem("companies", JSON.stringify(companies));
   renderCompanies();
  
   message.textContent = `Application recorded for ${company}.`;
   companyInput.value = "";
 });
+
+function countByStatus(status) {
+  return companies.filter(function (company) {
+    return company.status === status;
+  }).length;
+}
 
 renderCompanies();
